@@ -1,4 +1,4 @@
-![Exploring price dynamics in the automobile market](car-price-cover.jpg)
+![Exploring price dynamics in the automobile market](car-price-cover.jpeg)
 
 # Exploring Price Dynamics in the Automobile Market: An Econometric Approach
 
@@ -68,7 +68,7 @@ The script is `car-price-econometrics.R`, transcribed from the report's appendix
 ## Contents
 
 - `README.md`: this file.
-- `car-price-cover.jpg`: the cover image above.
+- `car-price-cover.jpeg`: the cover image above.
 - `car-price-report.pdf`: the full report, 60 pages, with the R code in the appendix.
 - `car-price-econometrics.R`: the R script, Q1 to Q3, transcribed from the appendix.
 - `CarPrice_Assignment.csv`: the dataset, 205 rows and 26 columns.

@@ -50,6 +50,13 @@ with p = 7.7e-06 on the differential slope, so the slope above 150 is significan
 
 In the raw data the strongest correlations with price are engine size (+0.87), curb weight (+0.84) and horsepower (+0.81), with car width (+0.76) and length (+0.68) behind them; the strongest negative ones are city and highway mpg (−0.70 each).
 
+## This project and its sibling
+
+Both car repos here work from the same 205-car dataset, so this one is worth reading next to the other:
+
+- **[car-price-regression](https://github.com/Hamsa-Elasaal/car-price-regression)**: the classic multiple-regression project. Variable selection, checking the assumptions, diagnostics, comparing specifications, and which model fits best. The question is what determines a car's price.
+- **car-price-econometrics** (this repo): the econometric paper. Does the body-type effect change with drive wheel (interaction), is there a break at 150 cubic inches (segmented regression), and is horsepower endogenous (Hausman, then 2SLS). The question is about the economics, not the fit.
+
 ## Tools used
 
 R. `ivreg` for the two-stage least squares, `olsrr` for the residual and influence plots, `dplyr` for the data cleaning, with `lm` and the standard OLS diagnostics (GVIF, Breusch-Pagan, Durbin-Watson, Shapiro-Wilk, Anderson-Darling, Ramsey RESET, Box-Cox).

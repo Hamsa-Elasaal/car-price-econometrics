@@ -16,7 +16,7 @@ Three questions on one table of car specifications and prices:
 
 205 cars from the Geely Auto "Car Price Prediction" dataset on Kaggle, 26 columns, which the report counts as 10 categorical and 15 numerical variables plus the price. Price runs from 5,118 to 45,400, a wide range that the report puts down to differences in brand, engine size and features. Engine size, price and horsepower are all right-skewed.
 
-The data and its dictionary are in this repository: `car-price-data.csv` and `car-price-data-dictionary.xlsx`.
+The data and its dictionary are in this repository: [`CarPrice_Assignment.csv`](CarPrice_Assignment.csv) and [`Data Dictionary - carprices.xlsx`](Data%20Dictionary%20-%20carprices.xlsx).
 
 **Cleaning.** There are no missing values and no duplicate rows. Outliers were found with the IQR rule and kept on purpose: every very expensive car is a sedan with at least 155 horsepower, an engine of at least 183 cubic inches and rear-wheel drive, so the report reads them as real luxury cars rather than data errors. Inconsistent spellings in `enginetype` were corrected, and the categorical variables were checked for empty or duplicated categories before any dummy was built.
 
@@ -63,21 +63,23 @@ R. `ivreg` for the two-stage least squares, `olsrr` for the residual and influen
 
 ## How to run / reproduce
 
-No script file is included: the report's appendix prints the R code as screenshots, from page 43 to page 60. Load `car-price-data.csv`, then rename the columns to the names the code uses (`enginesize` to `engine_size`, `carbody` to `car_body`, `drivewheel` to `drive_wheel`, `CarName` to `car_company`), and run the code in order: Q1 from the dummy and interaction models through the transformations, then Q2's piecewise model, then Q3's two equations, the identification checks, the Hausman test and the log-log 2SLS.
+The script is `car-price-econometrics.R`, transcribed from the report's appendix, pages 43 to 60, where the code is printed as screenshots. It is a transcription and has not been run: the two `read_excel` calls in it point at the working spreadsheets the appendix uses. Load `CarPrice_Assignment.csv` instead, then rename the columns to the names the code uses (`enginesize` to `engine_size`, `carbody` to `car_body`, `drivewheel` to `drive_wheel`, `CarName` to `car_company`), and run the code in order: Q1 from the dummy and interaction models through the transformations, then Q2's piecewise model, then Q3's two equations, the identification checks, the Hausman test and the log-log 2SLS.
 
 ## Contents
 
 - `README.md`: this file.
 - `car-price-cover.jpg`: the cover image above.
 - `car-price-report.pdf`: the full report, 60 pages, with the R code in the appendix.
-- `car-price-data.csv`: the dataset, 205 rows and 26 columns.
-- `car-price-data-dictionary.xlsx`: the data dictionary for those 26 columns.
+- `car-price-econometrics.R`: the R script, Q1 to Q3, transcribed from the appendix.
+- `CarPrice_Assignment.csv`: the dataset, 205 rows and 26 columns.
+- `Data Dictionary - carprices.xlsx`: the data dictionary for those 26 columns.
+- `CARS price.pptx`: the slide deck for the project.
 
 ## Notes
 
 - Every figure quoted above comes from the report in this repository, `car-price-report.pdf`.
 - The report is included as submitted, with the four student ID numbers on its cover removed.
-- The appendix shows the R code as screenshots; there is no separate script file.
+- The appendix shows the R code as screenshots; `car-price-econometrics.R` is a transcription of them, marked where a page edge cut a line.
 - The dataset is public: "Car Price Prediction" on Kaggle, from Geely Auto. It is included here together with the dictionary that came with it.
 - The transformations tried in Q1 and Q2 are reported as they were run; the log model is the one the report settles on, and it does not fully satisfy normality or independence either.
 
